@@ -7,37 +7,37 @@ Each folder within the project structure serves a specific purpose, and our stan
 1.  **`api_classes/`**
     
     -   **Purpose**: This folder contains all the API-related files, each handling a specific API endpoint or set of endpoints.
-    -   **Structure**: Each API should have a dedicated file to maintain separation of concerns. For example, files could be named `user_api.py`, `inventory_api.py`, etc.
+    -   **Structure**: Each API should have a dedicated file to maintain separation of concerns. For example, files could be named `send_stock.py`, `send_sales_invoice.py`, etc.
     -   **Best Practices**: Clearly document each endpoint’s purpose, parameters, and responses. Ensure robust error handling and validation within each API function.
     -   **Example Usage**: Organize this folder based on API functions or services (e.g., authentication, CRUD operations, external integrations).
 2.  **`client_scripts/`**
     
     -   **Purpose**: Manages all client-side JavaScript files that handle interactions on the frontend, including custom forms and client event scripts.
     -   **Placement**: This can be kept in a dedicated `client_scripts` folder or moved to the `public/` folder if organizing other frontend assets there.
-    -   **Best Practices**: Separate logic by functionality. For instance, if certain scripts are specifically for forms or validations, consider structuring subfolders (e.g., `form_scripts`, `event_scripts`).
+    ** Best Practices **: Separate logic by functionality. For instance, if certain scripts are specifically for forms or validations, consider structuring subfolders (e.g., `form_scripts`, `event_scripts`).
     -   **Example Usage**: Use for form validations, AJAX requests, and other frontend tasks specific to the user interface.
 3.  **`data/`**
     
     -   **Purpose**: Contains functions for handling and structuring data payloads, including data manipulation, response formatting, and structure transformations.
     -   **Best Practices**: Place reusable functions here that manage how data is fetched, transformed, and sent. Avoid business logic here; keep it specific to data handling.
-    -   **Example Usage**: If building a report, you might have functions that gather, format, and filter data in this folder.
+    -   **Example Usage**: If building a compliance application, you might have functions that get sales invoice details, any tax calculation etc this folder.
 4.  **`doctype/`**
     
     -   **Purpose**: This folder contains custom doctypes, each defined in its own subfolder. Within each doctype folder, add files for custom forms, views, and controllers specific to that doctype.
     -   **Structure**: Organize files based on each doctype, such as `customer`, `product`, etc., to keep related data, forms, and controllers in one place.
     -   **Best Practices**: Maintain strict versioning and backward compatibility here, as doctypes often require updates over time.
-    -   **Example Usage**: Create folders like `doctype/customer/` or `doctype/invoice/`, which hold code for custom forms, views, and event handlers specific to each doctype.
+
 5.  **`overrides/`**
     
     -   **Purpose**: Houses overrides for standard doctypes where we need to extend or alter default behavior.
     -   **Best Practices**: Document each override carefully, explaining why and how it deviates from the standard behavior.
-    -   **Example Usage**: Override the standard `Sales Invoice` doctype for custom field validations or calculated fields.
+    -   **Example Usage**: Override the standard `Sales Invoice` doctype by sending information to eTIMS before submitting.
 6.  **`utils/`**
     
     -   **Purpose**: Contains utility and helper functions, such as validators, converters, and formatting functions, that can be reused across the app.
-    -   **Best Practices**: Keep this folder general-purpose, with only broadly applicable functions. Avoid including API-specific functions here.
+    -   **Best Practices**: Keep this folder general-purpose, with only broadly applicable functions. Please don't include API-specific functions here.
     -   **Example Usage**: Validators (e.g., email or phone number validation) and formatters (e.g., date format conversions) would go here.
-7.  **`setup/`**
+7.  **`setup/`**(Ignore this)
     
     -   **Purpose**: Manages installation and initialization scripts that need to be run before or after the app installation.
     -   **Best Practices**: Keep install scripts organized and modular. Include only essential tasks that ensure the app is functional upon installation.
